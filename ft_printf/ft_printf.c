@@ -6,7 +6,7 @@
 /*   By: sajabran <sajabran@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/29 09:47:55 by sajabran          #+#    #+#             */
-/*   Updated: 2026/11/05 16:37:39 by sajabran         ###   ########.fr       */
+/*   Updated: 2026/12/04 11:14:26 by sajabran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ static int	ft_print_format(const char *format, va_list ap)
 	return (count);
 }
 
-int	ft_printf(const char *format, ...)
+int	ft_printf(int fd, const char *format, ...)
 {
 	va_list	ap;
 	int		count;

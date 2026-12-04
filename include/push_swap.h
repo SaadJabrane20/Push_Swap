@@ -6,7 +6,7 @@
 /*   By: sajabran <sajabran@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 11:13:16 by sajabran          #+#    #+#             */
-/*   Updated: 2026/12/04 09:40:53 by sajabran         ###   ########.fr       */
+/*   Updated: 2026/12/04 11:05:36 by sajabran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,11 +50,16 @@ typedef enum s_op
 }	t_op;
 
 t_stack	*parse_args(int argc, char **argv);
+int		parse_flags(char **args, t_options *options, char ***numbers);
+int		*parse_numbers(char **args, int *size);
+char	**parse_split(int argc, char **argv);
+int		check_duplicates(int *numbers, int size);
 
+t_stack	*stack_init(int *numbers, int size);
 t_stack	*stack_new(int value);
 void	stack_add_back(t_stack **stack, t_stack *new_stack);
 int		stack_size(t_stack *stack);
-void	stack_free(t_stack **stack);
+void	ft_lstclear(t_stack **lst);
 
 void	sa(t_stack **a);
 void	sb(t_stack **b);
@@ -80,5 +85,5 @@ void	error_exit(t_stack **a, t_stack **b);
 double	compute_disorder(t_stack *a);
 int		ft_isdigit(int c);
 char	**ft_split(char const *s, char c);
-int		ft_strncmp(const char *s1, const char *s2, size_t n);
+int		ft_strcmp(const char *s1, const char *s2);
 #endif

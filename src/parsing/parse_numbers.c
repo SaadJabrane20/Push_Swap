@@ -6,7 +6,7 @@
 /*   By: sajabran <sajabran@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 11:17:30 by sajabran          #+#    #+#             */
-/*   Updated: 2026/12/04 10:07:33 by sajabran         ###   ########.fr       */
+/*   Updated: 2026/12/04 10:19:55 by sajabran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -90,35 +90,3 @@ int	*parse_numbers(char **args, int *size)
 	*size = i;
 	return (tab);
 }
-
-#include <stdio.h>
-
-int	main(int argc, char **argv)
-{
-	int	*numbers;
-	int	size;
-	int	i;
-
-	if (argc < 2)
-	{
-		printf("Usage: ./test <numbers>\n");
-		return (1);
-	}
-	size = 0;
-	numbers = parse_numbers(argv + 1, &size);
-	if (!numbers)
-	{
-		printf("Error: invalid input\n");
-		return (1);
-	}
-	printf("Successfully parsed %d numbers:\n", size);
-	i = 0;
-	while (i < size)
-	{
-		printf("numbers[%d] = %d\n", i, numbers[i]);
-		i++;
-	}
-	free(numbers);
-	return (0);
-}
-

@@ -6,7 +6,7 @@
 /*   By: sajabran <sajabran@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 14:36:04 by sajabran          #+#    #+#             */
-/*   Updated: 2026/12/03 16:52:52 by sajabran         ###   ########.fr       */
+/*   Updated: 2026/12/04 10:21:37 by sajabran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,8 +50,6 @@ char	**join_split(char **strs, char **buffer)
 	{
 		free_split(strs);
 		free_split(buffer);
-		buffer = NULL;
-		strs = NULL;
 		return (NULL);
 	}
 	while (i < count_elements(strs))
