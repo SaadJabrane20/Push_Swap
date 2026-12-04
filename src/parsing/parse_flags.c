@@ -6,7 +6,7 @@
 /*   By: sajabran <sajabran@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 17:21:34 by sajabran          #+#    #+#             */
-/*   Updated: 2026/12/03 17:47:12 by sajabran         ###   ########.fr       */
+/*   Updated: 2026/12/04 10:10:31 by sajabran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,30 +15,15 @@
 static int	is_option(const char *arg, t_options *options)
 {
 	if (ft_strcmp(arg, "--bench") == 0)
-	{
-		options->bench = 1;
-		return (1);
-	}
+		return (options->bench = 1, 1);
 	if (ft_strcmp(arg, "--adaptive") == 0)
-	{
-		options->adaptive = 1;
-		return (1);
-	}
+		return (options->adaptive = 1, 1);
 	if (ft_strcmp(arg, "--simple") == 0)
-	{
-		options->simple = 1;
-		return (1);
-	}
+		return (options->simple = 1, 1);
 	if (ft_strcmp(arg, "--medium") == 0)
-	{
-		options->medium = 1;
-		return (1);
-	}
+		return (options->medium = 1, 1);
 	if (ft_strcmp(arg, "--complex") == 0)
-	{
-		options->complex = 1;
-		return (1);
-	}
+		return (options->complex = 1, 1);
 	return (0);
 }
 
@@ -58,7 +43,7 @@ static int	count_numbers(char **args, t_options *options)
 	return (count);
 }
 
-int	parse_options(char **args, t_options *options, char ***numbers)
+int	parse_flags(char **args, t_options *options, char ***numbers)
 {
 	int		i;
 	int		j;
