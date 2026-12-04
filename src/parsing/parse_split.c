@@ -6,7 +6,7 @@
 /*   By: sajabran <sajabran@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 14:36:04 by sajabran          #+#    #+#             */
-/*   Updated: 2026/12/04 10:21:37 by sajabran         ###   ########.fr       */
+/*   Updated: 2026/12/04 13:45:09 by sajabran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,7 @@ static void	free_split(char **strs)
 		i++;
 	}
 	free(strs);
+	strs = NULL;
 }
 
 static int	count_elements(char **strs)

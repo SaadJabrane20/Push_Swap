@@ -6,7 +6,7 @@
 /*   By: sajabran <sajabran@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 11:13:16 by sajabran          #+#    #+#             */
-/*   Updated: 2026/12/04 11:05:36 by sajabran         ###   ########.fr       */
+/*   Updated: 2026/12/04 13:52:34 by sajabran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,12 +27,12 @@ typedef struct s_stack
 
 typedef struct s_options
 {
-    int bench;
-	int adaptive;
-    int simple;
-	int medium;
-	int complex;
-}   t_options;
+	int	bench;
+	int	adaptive;
+	int	simple;
+	int	medium;
+	int	complex;
+}	t_options;
 
 typedef enum s_op
 {
