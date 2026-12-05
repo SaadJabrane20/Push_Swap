@@ -14,16 +14,12 @@
 
 static void	free_split(char **strs)
 {
-	size_t	i;
+	int	i;
 
 	i = 0;
-	while (strs[i])
-	{
-		free(strs[i]);
-		i++;
-	}
+	while (strs && strs[i])
+		free(strs[i++]);
 	free(strs);
-	strs = NULL;
 }
 
 static int	count_elements(char **strs)
@@ -31,42 +27,34 @@ static int	count_elements(char **strs)
 	int	i;
 
 	i = 0;
-	if (strs == NULL)
-		return (0);
-	while(strs[i] != NULL)
+	while (strs && strs[i])
 		i++;
-	return i;
+	return (i);
 }
 
-char	**join_split(char **strs, char **buffer)
+static char	**join_split(char **strs, char **buffer)
 {
-	char	**new_strs;
+	char	**joined;
 	int		i;
 	int		j;
+	int		a;
+	int		b;
 
-	i = 0;
-	j = 0;
-	new_strs = malloc(sizeof(char *) * (count_elements(strs) + count_elements(buffer) + 1));
-	if (new_strs == NULL)
-	{
-		free_split(strs);
-		free_split(buffer);
-		return (NULL);
-	}
-	while (i < count_elements(strs))
-	{
-		new_strs[i] = strs[i];
-		i++;
-	}
-	while(j < count_elements(buffer))
-	{
-		new_strs[i + j] = buffer[j];
-		j++;
-	}
-	new_strs[i + j] = NULL;
+	a = count_elements(strs);
+	b = count_elements(buffer);
+	joined = malloc(sizeof(char *) * (a + b + 1));
+	if (!joined)
+		return (free_split(strs), free_split(buffer), NULL);
+	i = -1;
+	while (++i < a)
+		joined[i] = strs[i];
+	j = -1;
+	while (++j < b)
+		joined[i + j] = buffer[j];
+	joined[i + j] = NULL;
 	free(strs);
 	free(buffer);
-	return (new_strs);
+	return (joined);
 }
 
 char	**parse_split(int argc, char **argv)
@@ -75,23 +63,16 @@ char	**parse_split(int argc, char **argv)
 	char	**buffer;
 	int		i;
 
-	i = 1;
 	strs = NULL;
+	i = 1;
 	while (i < argc)
 	{
 		buffer = ft_split(argv[i], ' ');
-		if (buffer == NULL)
-		{
-			free_split(strs);
-			return (NULL);
-		}
+		if (!buffer)
+			return (free_split(strs), NULL);
 		strs = join_split(strs, buffer);
-		if (strs == NULL)
-		{
-			free_split(buffer);
-			buffer = NULL;
+		if (!strs)
 			return (NULL);
-		}
 		i++;
 	}
 	return (strs);
