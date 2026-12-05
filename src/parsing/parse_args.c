@@ -6,7 +6,7 @@
 /*   By: sajabran <sajabran@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 11:18:46 by sajabran          #+#    #+#             */
-/*   Updated: 2026/12/04 11:13:03 by sajabran         ###   ########.fr       */
+/*   Updated: 2026/12/05 14:23:32 by sajabran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,6 +34,11 @@ t_stack	*parse_args(int argc, char **argv)
 	int			size;
 	t_stack		*stack_a;
 
+	options.adaptive = 0;
+	options.simple = 0;
+	options.complex = 0;
+	options.bench = 0;
+	options.medium = 0;
 	strs = parse_split(argc, argv);
 	if (!strs)
 		return (NULL);
