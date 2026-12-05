@@ -5,6 +5,7 @@ AR = ar
 ARFLAGS = rcs
 
 SRC = utils/ft_checkbase.c \
+		utils/print_float.c \
 		utils/ft_putchar.c \
 		utils/ft_puthex.c \
 		utils/ft_putnbr.c \

@@ -38,7 +38,7 @@ static int	ft_print_format(const char *format, va_list ap)
 	return (count);
 }
 
-int	ft_printf(int fd, const char *format, ...)
+int	ft_printf(const char *format, ...)
 {
 	va_list	ap;
 	int		count;

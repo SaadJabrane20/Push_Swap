@@ -12,30 +12,36 @@
 
 #include "../ft_printf.h"
 
+static int	print_conversion(const char *s, va_list ap)
+{
+	if (s[1] == 'd' || s[1] == 'i')
+		return (ft_putnbr(va_arg(ap, int)));
+	if (s[1] == 's')
+		return (ft_putstr(va_arg(ap, char *)));
+	if (s[1] == 'x' || s[1] == 'X')
+		return (ft_puthex(va_arg(ap, unsigned int), ft_checkbase(s[1])));
+	if (s[1] == 'p')
+		return (ft_putpointer(va_arg(ap, void *)));
+	if (s[1] == 'c')
+		return (ft_putchar(va_arg(ap, int)));
+	if (s[1] == 'u')
+		return (ft_putunsigned(va_arg(ap, unsigned int)));
+	if (s[1] == 'f')
+		return (ft_putfloat(va_arg(ap, double)));
+	if (s[1] == '%')
+		return (ft_putchar('%'));
+	if (s[1])
+		return (ft_putchar('%') + ft_putchar(s[1]));
+	return (-1);
+}
+
 int	parser(const char *s, va_list ap)
 {
 	int	count;
 	int	ret;
 
 	count = 0;
-	if (s[1] == 'd' || s[1] == 'i')
-		ret = ft_putnbr(va_arg(ap, int));
-	else if (s[1] == 's')
-		ret = ft_putstr(va_arg(ap, char *));
-	else if (s[1] == 'x' || s[1] == 'X')
-		ret = ft_puthex(va_arg(ap, unsigned int), ft_checkbase(s[1]));
-	else if (s[1] == 'p')
-		ret = ft_putpointer(va_arg(ap, void *));
-	else if (s[1] == 'c')
-		ret = ft_putchar(va_arg(ap, int));
-	else if (s[1] == 'u')
-		ret = ft_putunsigned(va_arg(ap, unsigned int));
-	else if (s[1] == '%')
-		ret = ft_putchar('%');
-	else if (s[1])
-		ret = (ft_putchar('%') + ft_putchar(s[1]));
-	else
-		return (-1);
+	ret = print_conversion(s, ap);
 	if (ft_checkfailure(&count, ret) == -1)
 		return (-1);
 	return (count);

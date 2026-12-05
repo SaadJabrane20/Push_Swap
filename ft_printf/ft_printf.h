@@ -24,5 +24,6 @@ int		ft_putstr(const char *s);
 char	*ft_checkbase(char c);
 int		ft_putpointer(void *ptr);
 int		ft_putunsigned(unsigned int n);
+int		ft_putfloat(double number);
 int		ft_checkfailure(int *count, int ret);
 #endif
