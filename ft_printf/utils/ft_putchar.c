@@ -6,15 +6,15 @@
 /*   By: sajabran <sajabran@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/28 13:56:34 by sajabran          #+#    #+#             */
-/*   Updated: 2026/11/03 21:13:46 by sajabran         ###   ########.fr       */
+/*   Updated: 2026/12/06 15:04:06 by sajabran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../ft_printf.h"
 
-int	ft_putchar(char c)
+int	ft_putchar(int fd, char c)
 {
-	if (write(1, &c, 1) == -1)
+	if (write(fd, &c, 1) == -1)
 		return (-1);
 	return (1);
 }
