@@ -6,7 +6,7 @@
 /*   By: sajabran <sajabran@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 11:13:16 by sajabran          #+#    #+#             */
-/*   Updated: 2026/12/05 14:21:15 by sajabran         ###   ########.fr       */
+/*   Updated: 2026/12/06 14:08:56 by sajabran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,8 +56,8 @@ char	**parse_split(int argc, char **argv);
 int		check_duplicates(int *numbers, int size);
 
 t_stack	*stack_init(int *numbers, int size);
-t_stack	*stack_new(int value);
-void	stack_add_back(t_stack **stack, t_stack *new_stack);
+t_stack	*ft_lstnew(int content);
+void	ft_lstadd_back(t_stack **lst, t_stack *new);
 int		stack_size(t_stack *stack);
 void	ft_lstclear(t_stack **lst);
 
@@ -86,4 +86,5 @@ double	compute_disorder(t_stack *a);
 int		ft_isdigit(int c);
 char	**ft_split(char const *s, char c);
 int		ft_strcmp(const char *s1, const char *s2);
+
 #endif

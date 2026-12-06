@@ -1,18 +1,18 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   count_disorder.c                                   :+:      :+:    :+:   */
+/*   compute_disorder.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: sajabran <sajabran@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 11:44:36 by sajabran          #+#    #+#             */
-/*   Updated: 2026/12/03 14:04:26 by sajabran         ###   ########.fr       */
+/*   Updated: 2026/12/06 14:04:22 by sajabran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/push_swap.h"
 
-double compute_disorder(t_stack *a)
+double	compute_disorder(t_stack *a)
 {
 	t_stack	*current;
 	t_stack	*runner;
@@ -40,4 +40,3 @@ double compute_disorder(t_stack *a)
 		return (0.0);
 	return ((double)mistakes / total_pairs);
 }
-
