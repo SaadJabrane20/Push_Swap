@@ -6,7 +6,7 @@
 /*   By: sajabran <sajabran@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 11:13:16 by sajabran          #+#    #+#             */
-/*   Updated: 2026/12/07 20:50:17 by sajabran         ###   ########.fr       */
+/*   Updated: 2026/12/07 22:09:15 by sajabran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,13 +54,13 @@ typedef struct s_bench
 {
 	t_stack		*a;
 	t_stack		*b;
-	t_options 	options;
+	t_options	options;
 	int			count[OP_COUNT];
 	char		*strategy;
 	double		disorder;
-} t_bench;
+}	t_bench;
 
-t_stack *parse_args(int argc, char **argv, t_options *options);
+t_stack	*parse_args(int argc, char **argv, t_options *options);
 int		parse_flags(char **args, t_options *options, char ***numbers);
 int		*parse_numbers(char **args, int *size);
 char	**parse_split(int argc, char **argv);
@@ -85,10 +85,10 @@ void	rra(t_stack **a, int *counts);
 void	rrb(t_stack **b, int *counts);
 void	rrr(t_stack **a, t_stack **b, int *counts);
 
-void	sort_three(t_stack **a);
-void	sort_five(t_stack **a, t_stack **b);
-void	selection_sort(t_stack **a, t_stack **b);
-void	chunks_sort(t_stack **a, t_stack **b);
+void	sort_three(t_bench *bench);
+void	sort_five(t_bench *bench);
+void	selection_sort(t_bench *bench);
+void	chunks_sort(t_bench *bench);
 void	radix_sort(t_bench *bench);
 
 int		is_sorted(t_stack *stack);

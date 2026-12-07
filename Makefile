@@ -20,14 +20,16 @@ SRC = $(PARSER)/check_duplicates.c \
 		$(PARSER)/parse_split.c \
 		$(PARSER)/parse_flags.c \
 		$(SORTING)/radix_sort.c \
-		$(STACK)/is_sorted.c \
+		$(SORTING)/selection_sort.c \
 		$(STACK)/push.c \
 		$(STACK)/rotate.c \
+		$(STACK)/reverse_rotate.c \
 		$(STACK)/stack_free.c \
 		$(STACK)/stack_init.c \
 		$(STACK)/stack_size.c \
 		$(STACK)/stack_utils.c \
 		$(STACK)/swap.c \
+		$(UTILS)/is_sorted.c \
 		$(UTILS)/compute_disorder.c \
 		$(UTILS)/ft_isdigit.c \
 		$(UTILS)/ft_split.c \
