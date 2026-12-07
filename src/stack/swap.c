@@ -16,66 +16,51 @@ void	sa(t_stack **a)
 {
 	t_stack	*first;
 	t_stack	*second;
-	int		x;
-	int		y;
+	t_stack	*last;
 
-	if (!a || !*a || !(*a)->next)
+	if (!a || !*a || (*a)->next == *a)
 		return ;
-	first = (*a);
-	second = (*a)->next;
-	x = first->value;
-	y = second->value;
-	first->value = y;
-	second->value = x;
+	if ((*a)->next->next == *a)
+	{
+		*a = (*a)->next;
+		return;
+	}
+	first = *a;
+	second = first->next;
+	last = first;
+	while (last->next != first)
+		last = last->next;
+	first->next = second->next;
+	second->next = first;
+	last->next = second;
+	*a = second;
 }
 
 void	sb(t_stack **b)
 {
 	t_stack	*first;
 	t_stack	*second;
-	int		x;
-	int		y;
+	t_stack	*last;
 
-	if (!b || !*b || !(*b)->next)
+	if (!b || !*b || (*b)->next == *b)
 		return ;
-	first = (*b);
-	second = (*b)->next;
-	x = first->value;
-	y = second->value;
-	first->value = y;
-	second->value = x;
+	if ((*b)->next->next == *b)
+	{
+		*b = (*b)->next;
+		return;
+	}
+	first = *b;
+	second = first->next;
+	last = first;
+	while (last->next != first)
+		last = last->next;
+	first->next = second->next;
+	second->next = first;
+	last->next = second;
+	*b = second;
 }
 void	ss(t_stack **a, t_stack **b)
 {
-	if (!a || !*a || !(*a)->next)
-		return ;
-	if (!b || !*b || !(*b)->next)
-		return ;
 	sa(a);
 	sb(b);
-}
-
-void	pa(t_stack **a, t_stack **b)
-{
-	t_stack	*node;
-
-	if (!a || !b || !*b)
-		return ;
-	node = *b;
-	if (node->next == *b)
-		*b = NULL;
-	else
-	{
-		*b = node->next;
-	}
-	if (!*a)
-	{
-		*a = node;
-		node->next = node;
-	}
-	else
-	{
-		node->next = *a;
-		*a = node;
-	}
 }

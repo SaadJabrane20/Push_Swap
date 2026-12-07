@@ -15,16 +15,17 @@
 static void	print_stack(t_stack *stack)
 {
 	t_stack	*current;
-
+	int n = stack_size(stack);
+	int i = 0;
 	if (!stack)
 		return ;
 	current = stack;
-	while (1)
+	while (i < n)
 	{
-		ft_printf(2, "%d\n", current->value);
+		ft_printf(1, "%d\n", current->value);
+		i++;
+
 		current = current->next;
-		if (current == stack)
-			break ;
 	}
 }
 #include <stdio.h>
@@ -40,14 +41,23 @@ int	main(int argc, char **argv)
 		return (1);
 	}
 	print_stack(stack_a);
-	ft_printf(2, "%f\n", compute_disorder(stack_a));
+	ft_printf(1, "%f\n", compute_disorder(stack_a));
 	sa(&stack_a);
 	print_stack(stack_a);
+	ft_printf(1, "%f\n", compute_disorder(stack_a));
+	ft_printf(1, "stack a size = %d\n", stack_size(stack_a));
 	stack_b = ft_lstnew(5);
-	ft_printf(1, "Stack_b");
+	ft_lstadd_back(&stack_b, ft_lstnew(6));
+
+	ft_printf(1, "stack_b\n");
+	print_stack(stack_b);
+	sb(&stack_b);
 	print_stack(stack_b);
 	pa(&stack_a, &stack_b);
+	ft_printf(1, "stack_a after pa\n");
 	print_stack(stack_a);
+	ft_printf(1, "stack_b after pa\n");
+	print_stack(stack_b);
 	ft_lstclear(&stack_a);
 	ft_lstclear(&stack_b);
 	return (0);

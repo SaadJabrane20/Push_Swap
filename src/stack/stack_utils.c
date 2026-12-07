@@ -41,3 +41,23 @@ void	ft_lstadd_back(t_stack **lst, t_stack *new)
 	tail->next = new;
 	new->next = *lst;
 }
+
+void	ft_lstadd_front(t_stack **lst, t_stack *new)
+{
+	t_stack	*tail;
+
+	if (!lst || !new)
+		return ;
+	if (!*lst)
+	{
+		new->next = new;
+		*lst = new;
+		return ;
+	}
+	tail = *lst;
+	while (tail->next != *lst)
+		tail = tail->next;
+	new->next = *lst;
+	tail->next = new;
+	*lst = new;
+}

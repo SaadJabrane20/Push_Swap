@@ -58,6 +58,7 @@ int		check_duplicates(int *numbers, int size);
 t_stack	*stack_init(int *numbers, int size);
 t_stack	*ft_lstnew(int content);
 void	ft_lstadd_back(t_stack **lst, t_stack *new);
+void	ft_lstadd_front(t_stack **lst, t_stack *new);
 int		stack_size(t_stack *stack);
 void	ft_lstclear(t_stack **lst);
 

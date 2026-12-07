@@ -18,7 +18,7 @@ int	stack_size(t_stack *stack)
 	t_stack	*tail;
 
 	tail = stack;
-	i = 0;
+	i = 1;
 	while (tail->next != stack)
 	{
 		i++;
