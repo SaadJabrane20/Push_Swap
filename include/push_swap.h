@@ -6,7 +6,7 @@
 /*   By: sajabran <sajabran@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 11:13:16 by sajabran          #+#    #+#             */
-/*   Updated: 2026/12/07 16:22:58 by sajabran         ###   ########.fr       */
+/*   Updated: 2026/12/07 20:50:17 by sajabran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,6 +57,7 @@ typedef struct s_bench
 	t_options 	options;
 	int			count[OP_COUNT];
 	char		*strategy;
+	double		disorder;
 } t_bench;
 
 t_stack *parse_args(int argc, char **argv, t_options *options);
@@ -98,4 +99,6 @@ int		ft_isdigit(int c);
 char	**ft_split(char const *s, char c);
 int		ft_strcmp(const char *s1, const char *s2);
 void	print_bench(t_bench *bench);
+char	*ft_strdup(const char *s);
+size_t	ft_strlen(const char *s);
 #endif

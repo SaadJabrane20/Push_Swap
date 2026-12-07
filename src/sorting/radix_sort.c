@@ -6,7 +6,7 @@
 /*   By: sajabran <sajabran@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 06:17:16 by amhacham          #+#    #+#             */
-/*   Updated: 2026/12/07 16:20:36 by sajabran         ###   ########.fr       */
+/*   Updated: 2026/12/07 20:47:11 by sajabran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,4 +76,5 @@ void	radix_sort(t_bench *bench)
 			pa(&bench->a, &bench->b, bench->count);
 		bit++;
 	}
+	bench->strategy = ft_strdup("Complex / O(n log n)");
 }

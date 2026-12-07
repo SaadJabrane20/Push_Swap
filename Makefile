@@ -34,6 +34,7 @@ SRC = $(PARSER)/check_duplicates.c \
 		$(UTILS)/ft_strcmp.c \
 		$(UTILS)/ft_strlen.c \
 		$(UTILS)/bench.c \
+		$(UTILS)/ft_strdup.c \
 		src/main.c
 
 OBJS = $(SRC:.c=.o)

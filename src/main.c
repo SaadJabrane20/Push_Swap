@@ -6,7 +6,7 @@
 /*   By: sajabran <sajabran@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 18:45:00 by sajabran          #+#    #+#             */
-/*   Updated: 2026/12/07 16:24:25 by sajabran         ###   ########.fr       */
+/*   Updated: 2026/12/07 20:59:13 by sajabran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,8 +21,10 @@ int	main(int argc, char **argv)
 	if (!bench.a)
 		return (1);
 	ft_printf(1, "%f\n", 100.00);
-	print_bench(&bench);
+	bench.disorder = compute_disorder(bench.a);
 	radix_sort(&bench);
+	print_bench(&bench);
+	free(bench.strategy);
 	ft_lstclear(&bench.a);
 	ft_lstclear(&bench.b);
 	return (0);
