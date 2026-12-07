@@ -56,24 +56,24 @@ void	radix_sort(t_bench *bench)
 	int	bit;
 	int	i;
 
-	if (!bench->a || stack_size(*bench->a) < 2)
+	if (!bench->a || stack_size(bench->a) < 2)
 		return ;
-	get_rank(*bench->a);
-	size = stack_size(*bench->a);
+	get_rank(bench->a);
+	size = stack_size(bench->a);
 	bit = 0;
 	while (((size - 1) >> bit) != 0)
 	{
 		i = 0;
 		while (i < size)
 		{
-			if ((((*bench->a)->index >> bit) & 1) == 0)
-				pb(bench->a, bench->b, bench->count);
+			if (((bench->a->index >> bit) & 1) == 0)
+				pb(&bench->a, &bench->b, bench->count);
 			else
-				ra(bench->a, bench->count);
+				ra(&bench->a, bench->count);
 			i++;
 		}
 		while (bench->b)
-			pa(bench->a, bench->b, bench->count);
+			pa(&bench->a, &bench->b, bench->count);
 		bit++;
 	}
 }

@@ -12,14 +12,12 @@
 
 #include "../../include/push_swap.h"
 
-void print_bench(t_options options, int *count, t_stack *a)
+void print_bench(t_bench *bench)
 {
-	int	disorder;
+	double	disorder;
 	// int		totoal_ops;
-	(void)options;
-	(void)count;
-	disorder = (int)compute_disorder(a);
-	ft_printf(2, "[bench] disorder: %d.00%%\n", disorder * 100);
+	disorder = compute_disorder(bench->a);
+	ft_printf(2, "[bench] disorder: %f%%\n", disorder * 100);
 // 	if (options.adaptive == 1)
 // 	{
 // 		if (disorder < 20)

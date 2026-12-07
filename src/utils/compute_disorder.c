@@ -18,11 +18,9 @@ double	compute_disorder(t_stack *a)
 	t_stack	*runner;
 	int		mistakes;
 	int		total_pairs;
-	int		size;
 
 	mistakes = 0;
 	total_pairs = 0;
-	size = stack_size(a);
 	current = a;
 	while (current && current->next != a)
 	{

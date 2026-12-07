@@ -52,8 +52,8 @@ typedef enum s_op
 
 typedef struct s_bench
 {
-	t_stack 	**a;
-	t_stack 	**b;
+	t_stack		*a;
+	t_stack		*b;
 	t_options 	options;
 	int			count[OP_COUNT];
 	char		*strategy;
@@ -97,5 +97,5 @@ double	compute_disorder(t_stack *a);
 int		ft_isdigit(int c);
 char	**ft_split(char const *s, char c);
 int		ft_strcmp(const char *s1, const char *s2);
-void	print_bench(t_options optins, int *count, t_stack *a);
+void	print_bench(t_bench *bench);
 #endif

@@ -14,18 +14,16 @@
 
 int	main(int argc, char **argv)
 {
-	t_bench	*bench;
+	t_bench	bench;
 
-	(*bench) = (t_bench){0};
-	bench->options = (t_options){0};
-
-	bench->a = NULL;
-	bench->b = NULL;
-	bench->a = parse_args(argc, argv, &bench->options);
-	if (!bench->a)
+	bench = (t_bench){0};
+	bench.a = parse_args(argc, argv, &bench.options);
+	if (!bench.a)
 		return (1);
-	bench->b = NULL;
+	ft_printf(1, "%f\n", 100.00);
+	print_bench(&bench);
 	radix_sort(&bench);
-	ft_lstclear(bench->a);
+	ft_lstclear(&bench.a);
+	ft_lstclear(&bench.b);
 	return (0);
 }
