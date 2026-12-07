@@ -6,7 +6,7 @@
 /*   By: sajabran <sajabran@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 11:18:46 by sajabran          #+#    #+#             */
-/*   Updated: 2026/12/05 14:23:32 by sajabran         ###   ########.fr       */
+/*   Updated: 2026/12/07 16:22:40 by sajabran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,21 +40,16 @@ static t_stack	*build_stack(char **strs, t_options *options)
 	return (stack);
 }
 
-t_stack	*parse_args(int argc, char **argv)
+t_stack	*parse_args(int argc, char **argv, t_options *options)
 {
 	char		**strs;
-	t_options	options;
 	t_stack		*stack;
 
-	options.adaptive = 0;
-	options.simple = 0;
-	options.medium = 0;
-	options.complex = 0;
-	options.bench = 0;
+	(*options) = (t_options){0};
 	strs = parse_split(argc, argv);
 	if (!strs)
 		return (NULL);
-	stack = build_stack(strs, &options);
+	stack = build_stack(strs, options);
 	free_split(strs);
 	return (stack);
 }

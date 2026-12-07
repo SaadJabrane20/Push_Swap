@@ -1,31 +1,33 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   stack_operations.c                                 :+:      :+:    :+:   */
+/*   swap.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: sajabran <sajabran@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 14:35:51 by sajabran          #+#    #+#             */
-/*   Updated: 2026/12/06 15:35:23 by sajabran         ###   ########.fr       */
+/*   Updated: 2026/12/07 14:29:49 by sajabran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/push_swap.h"
 
-void	sa(t_stack **a)
+#include "../../include/push_swap.h"
+
+static int	swap_top(t_stack **s)
 {
 	t_stack	*first;
 	t_stack	*second;
 	t_stack	*last;
 
-	if (!a || !*a || (*a)->next == *a)
-		return ;
-	if ((*a)->next->next == *a)
+	if (!s || !*s || (*s)->next == *s)
+		return (0);
+	if ((*s)->next->next == *s)
 	{
-		*a = (*a)->next;
-		return;
+		*s = (*s)->next;
+		return (1);
 	}
-	first = *a;
+	first = *s;
 	second = first->next;
 	last = first;
 	while (last->next != first)
@@ -33,34 +35,35 @@ void	sa(t_stack **a)
 	first->next = second->next;
 	second->next = first;
 	last->next = second;
-	*a = second;
+	*s = second;
+	return (1);
 }
 
-void	sb(t_stack **b)
+void	sa(t_stack **a, int *counts)
 {
-	t_stack	*first;
-	t_stack	*second;
-	t_stack	*last;
-
-	if (!b || !*b || (*b)->next == *b)
+	if (!swap_top(a))
 		return ;
-	if ((*b)->next->next == *b)
-	{
-		*b = (*b)->next;
-		return;
-	}
-	first = *b;
-	second = first->next;
-	last = first;
-	while (last->next != first)
-		last = last->next;
-	first->next = second->next;
-	second->next = first;
-	last->next = second;
-	*b = second;
+	ft_printf(1, "sa\n");
+	counts[SA]++;
 }
-void	ss(t_stack **a, t_stack **b)
+
+void	sb(t_stack **b, int *counts)
 {
-	sa(a);
-	sb(b);
+	if (!swap_top(b))
+		return ;
+	ft_printf(1, "sb\n");
+	counts[SB]++;
+}
+
+void	ss(t_stack **a, t_stack **b, int *counts)
+{
+	int	swapped_a;
+	int	swapped_b;
+
+	swapped_a = swap_top(a);
+	swapped_b = swap_top(b);
+	if (!swapped_a && !swapped_b)
+		return ;
+	ft_printf(1, "ss\n");
+	counts[SS]++;
 }

@@ -6,7 +6,7 @@
 /*   By: sajabran <sajabran@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 11:13:16 by sajabran          #+#    #+#             */
-/*   Updated: 2026/12/06 14:08:56 by sajabran         ###   ########.fr       */
+/*   Updated: 2026/12/07 16:22:58 by sajabran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,9 +47,19 @@ typedef enum s_op
 	RRA,
 	RRB,
 	RRR,
+	OP_COUNT,
 }	t_op;
 
-t_stack	*parse_args(int argc, char **argv);
+typedef struct s_bench
+{
+	t_stack 	**a;
+	t_stack 	**b;
+	t_options 	options;
+	int			count[OP_COUNT];
+	char		*strategy;
+} t_bench;
+
+t_stack *parse_args(int argc, char **argv, t_options *options);
 int		parse_flags(char **args, t_options *options, char ***numbers);
 int		*parse_numbers(char **args, int *size);
 char	**parse_split(int argc, char **argv);
@@ -62,23 +72,23 @@ void	ft_lstadd_front(t_stack **lst, t_stack *new);
 int		stack_size(t_stack *stack);
 void	ft_lstclear(t_stack **lst);
 
-void	sa(t_stack **a);
-void	sb(t_stack **b);
-void	ss(t_stack **a, t_stack **b);
-void	pa(t_stack **a, t_stack **b);
-void	pb(t_stack **a, t_stack **b);
-void	ra(t_stack **a);
-void	rb(t_stack **b);
-void	rr(t_stack **a, t_stack **b);
-void	rra(t_stack **a);
-void	rrb(t_stack **b);
-void	rrr(t_stack **a, t_stack **b);
+void	sa(t_stack **a, int *counts);
+void	sb(t_stack **b, int *counts);
+void	ss(t_stack **a, t_stack **b, int *counts);
+void	pa(t_stack **a, t_stack **b, int *counts);
+void	pb(t_stack **a, t_stack **b, int *counts);
+void	ra(t_stack **a, int *counts);
+void	rb(t_stack **b, int *counts);
+void	rr(t_stack **a, t_stack **b, int *counts);
+void	rra(t_stack **a, int *counts);
+void	rrb(t_stack **b, int *counts);
+void	rrr(t_stack **a, t_stack **b, int *counts);
 
 void	sort_three(t_stack **a);
 void	sort_five(t_stack **a, t_stack **b);
 void	selection_sort(t_stack **a, t_stack **b);
 void	chunks_sort(t_stack **a, t_stack **b);
-void	radix_sort(t_stack **a, t_stack **b);
+void	radix_sort(t_bench *bench);
 
 int		is_sorted(t_stack *stack);
 void	error_exit(t_stack **a, t_stack **b);
@@ -87,5 +97,5 @@ double	compute_disorder(t_stack *a);
 int		ft_isdigit(int c);
 char	**ft_split(char const *s, char c);
 int		ft_strcmp(const char *s1, const char *s2);
-
+void	print_bench(t_options optins, int *count, t_stack *a);
 #endif

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   radix_sort.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: amhacham <amhacham@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: sajabran <sajabran@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 06:17:16 by amhacham          #+#    #+#             */
-/*   Updated: 2026/12/07 06:18:55 by amhacham         ###   ########.fr       */
+/*   Updated: 2026/12/07 16:20:36 by sajabran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,30 +50,30 @@ void	get_rank(t_stack *stack)
 	}
 }
 
-void	radix_sort(t_stack **a, t_stack **b, int *counts)
+void	radix_sort(t_bench *bench)
 {
 	int	size;
 	int	bit;
 	int	i;
 
-	if (!a || !*a || stack_size(*a) < 2)
+	if (!bench->a || stack_size(*bench->a) < 2)
 		return ;
-	get_rank(*a);
-	size = stack_size(*a);
+	get_rank(*bench->a);
+	size = stack_size(*bench->a);
 	bit = 0;
 	while (((size - 1) >> bit) != 0)
 	{
 		i = 0;
 		while (i < size)
 		{
-			if ((((*a)->index >> bit) & 1) == 0)
-				pb(a, b, counts);
+			if ((((*bench->a)->index >> bit) & 1) == 0)
+				pb(bench->a, bench->b, bench->count);
 			else
-				ra(a, counts);
+				ra(bench->a, bench->count);
 			i++;
 		}
-		while (*b)
-			pa(a, b, counts);
+		while (bench->b)
+			pa(bench->a, bench->b, bench->count);
 		bit++;
 	}
 }

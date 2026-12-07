@@ -22,22 +22,26 @@ static t_stack *pop_top(t_stack **stack)
 	return (node);
 }
 
-void	pa(t_stack **a, t_stack **b)
+void	pa(t_stack **a, t_stack **b, int *counts)
 {
 	t_stack	*node;
 
-	if (!a || !b || !*b)
-		return ;
 	node = pop_top(b);
+	if (!node)
+		return ;
 	ft_lstadd_front(a, node);
+	ft_printf(1, "pa\n");
+	counts[PA]++;
 }
 
-void	pb(t_stack **a, t_stack **b)
+void	pb(t_stack **a, t_stack **b, int *counts)
 {
 	t_stack	*node;
 
-	if (!a || !b || !*a)
-		return ;
 	node = pop_top(a);
+	if (!node)
+		return ;
 	ft_lstadd_front(b, node);
+	ft_printf(1, "pb\n");
+	counts[PB]++;
 }
