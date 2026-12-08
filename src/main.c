@@ -6,7 +6,7 @@
 /*   By: amhacham <amhacham@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 18:45:00 by sajabran          #+#    #+#             */
-/*   Updated: 2026/12/08 22:44:38 by amhacham         ###   ########.fr       */
+/*   Updated: 2026/12/08 22:49:18 by amhacham         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,6 +48,6 @@ int	main(int argc, char **argv)
 		print_bench(&bench);
 	free(bench.strategy);
 	ft_lstclear(&bench.a);
-	ft_lstclear(&bench.b);
+	ft_lstclear(&bench.b); /// this is just for fun 
 	return (0);
 }
