@@ -31,6 +31,7 @@ SRC = $(PARSER)/check_duplicates.c \
 		$(STACK)/swap.c \
 		$(UTILS)/is_sorted.c \
 		$(UTILS)/compute_disorder.c \
+		$(UTILS)/error_exit.c \
 		$(UTILS)/ft_isdigit.c \
 		$(UTILS)/ft_split.c \
 		$(UTILS)/ft_strcmp.c \

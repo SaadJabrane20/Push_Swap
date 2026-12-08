@@ -29,11 +29,9 @@ int	count_ops(int *count, int size)
 
 void	print_bench(t_bench *bench)
 {
-	double	disorder;
 	int		total_ops;
 
 	total_ops = count_ops(bench->count, OP_COUNT);
-	disorder = compute_disorder(bench->a);
 	ft_printf(2, "[bench] disorder: %f%%\n", (bench->disorder) * 100);
 	ft_printf(2, "[bench] strategy: %s\n", bench->strategy);
 	ft_printf(2, "[bench] total_ops: %d\n", total_ops);
