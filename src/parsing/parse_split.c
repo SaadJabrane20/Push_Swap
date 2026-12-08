@@ -6,7 +6,7 @@
 /*   By: sajabran <sajabran@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 14:36:04 by sajabran          #+#    #+#             */
-/*   Updated: 2026/12/04 13:45:09 by sajabran         ###   ########.fr       */
+/*   Updated: 2026/12/08 15:21:27 by sajabran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,6 +68,8 @@ char	**parse_split(int argc, char **argv)
 	while (i < argc)
 	{
 		buffer = ft_split(argv[i], ' ');
+		if (buffer == NULL || buffer[0] == NULL)
+			return (free_split(buffer), NULL);
 		if (!buffer)
 			return (free_split(strs), NULL);
 		strs = join_split(strs, buffer);

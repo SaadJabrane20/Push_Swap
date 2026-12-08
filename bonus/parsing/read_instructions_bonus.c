@@ -1,0 +1,60 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   read_instructions_bonus.c                          :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sajabran <sajabran@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/08 15:37:30 by sajabran          #+#    #+#             */
+/*   Updated: 2026/12/08 22:25:36 by sajabran         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../bonus.h"
+
+static void	execute_instruction(char *line, t_stack **a, t_stack **b)
+{
+	if (ft_strcmp(line, "SA") == 0)
+		sa(a);
+	else if (ft_strcmp(line, "SB") == 0)
+		sb(a);
+	else if (ft_strcmp(line, "SS") == 0)
+		ss(a, b);
+	else if (ft_strcmp(line, "PA") == 0)
+		pa(a, b);
+	else if (ft_strcmp(line, "PB") == 0)
+		pb(a, b);
+	else if (ft_strcmp(line, "RA ") == 0)
+		ra(a);
+	else if (ft_strcmp(line, "RB") == 0)
+		rb(a);
+	else if (ft_strcmp(line, "RR") == 0)
+		ss(a, b);
+	else if (ft_strcmp(line, "RRA") == 0)
+		rra(a);
+	else if (ft_strcmp(line, "RRB") == 0)
+		rrb(b);
+	else if (ft_strcmp(line, "RRR") == 0)
+		rrr(a, b);
+}
+
+int	read_instructions(t_stack **a, t_stack **b)
+{
+	char *line;
+	while((line = get_next_line(0)) != NULL)
+	{
+		if (validate_operation(line) == 0)
+		{
+			execute_instruction(line, a, b);
+			free(line);
+		}
+		else
+		{
+			free(line);
+			ft_lstclear(a);
+			ft_lstclear(b);
+			return (0);
+		}
+	}
+	return (1);
+}
