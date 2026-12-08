@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sajabran <sajabran@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: amhacham <amhacham@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 18:45:00 by sajabran          #+#    #+#             */
-/*   Updated: 2026/12/08 14:04:05 by sajabran         ###   ########.fr       */
+/*   Updated: 2026/12/08 22:44:38 by amhacham         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,13 +17,13 @@ static void	select_strategy(t_bench *bench)
 	if (bench->options.simple)
 		selection_sort(bench);
 	else if (bench->options.medium)
-		bench->strategy = ft_strdup("Medium / O(n√n)");
+		chunks_sort(bench);
 	else if (bench->options.complex)
 		radix_sort(bench);
 	else if (bench->disorder < 0.2)
 		selection_sort(bench);
 	else if (bench->disorder < 0.5)
-		bench->strategy = ft_strdup("Medium / O(n √n)");
+		chunks_sort(bench);
 	else
 		radix_sort(bench);
 }
