@@ -1,5 +1,6 @@
 
 NAME = push_swap
+BONUS_NAME = checker
 
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
@@ -8,6 +9,7 @@ PARSER = src/parsing
 SORTING = src/sorting
 STACK = src/stack
 UTILS = src/utils
+BONUS = src/bonus
 
 PRINTF_DIR = ft_printf
 PRINTF_LIB = $(PRINTF_DIR)/libftprintf.a
@@ -41,7 +43,27 @@ SRC = $(PARSER)/check_duplicates.c \
 		$(UTILS)/ft_strdup.c \
 		src/main.c
 
+BONUS_SRC = $(PARSER)/check_duplicates_bonus.c \
+	$(PARSER)/parse_args_bonus.c \
+	$(PARSER)/parse_numbers_bonus.c \
+	$(PARSER)/parse_split_bonus.c \
+	$(PARSER)/parse_flags_bonus.c \
+	$(STACK)/push_bonus.c \
+	$(STACK)/rotate_bonus.c \
+	$(STACK)/stack_free_bonus.c \
+	$(STACK)/stack_init_bonus.c \
+	$(STACK)/stack_size_bonus.c \
+	$(STACK)/stack_utils_bonus.c \
+	$(STACK)/swap_bonus.c \
+	$(UTILS)/ft_isdigit_bonus.c \
+	$(UTILS)/ft_split_bonus.c \
+	$(UTILS)/ft_strcmp_bonus.c \
+	$(UTILS)/ft_strlen_bonus.c \
+	$(UTILS)/ft_strdup_bonus.c \
+	$(BONUS)/checker_bonus.c
+
 OBJS = $(SRC:.c=.o)
+BONUS_OBJS = $(BONUS_SRC:.c=.o)
 
 all: $(NAME)
 
@@ -51,17 +73,20 @@ $(PRINTF_LIB):
 $(NAME): $(PRINTF_LIB) $(OBJS)
 	$(CC) $(CFLAGS) $(OBJS) $(PRINTF_LIB) -o $(NAME)
 
+bonus: $(PRINTF_LIB) $(BONUS_OBJS)
+	$(CC) $(CFLAGS) $(BONUS_OBJS) $(PRINTF_LIB) -o $(BONUS_NAME)
+
 %.o: %.c
 	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
 
 clean:
-	rm -f $(OBJS)
+	rm -f $(OBJS) $(BONUS_OBJS)
 	$(MAKE) -C $(PRINTF_DIR) clean
 
 fclean: clean
-	rm -f $(NAME)
+	rm -f $(NAME) $(BONUS_NAME)
 	$(MAKE) -C $(PRINTF_DIR) fclean
 
 re: fclean all
 
-.PHONY: all clean fclean re
+.PHONY: all clean fclean re bonus
