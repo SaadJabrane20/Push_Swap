@@ -6,7 +6,7 @@
 /*   By: sajabran <sajabran@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 18:45:00 by sajabran          #+#    #+#             */
-/*   Updated: 2026/12/07 22:10:18 by sajabran         ###   ########.fr       */
+/*   Updated: 2026/12/08 14:04:05 by sajabran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,13 +17,13 @@ static void	select_strategy(t_bench *bench)
 	if (bench->options.simple)
 		selection_sort(bench);
 	else if (bench->options.medium)
-		bench->strategy = ft_strdup("Medium / O(n sqrt(n)) (not implemented)");
+		bench->strategy = ft_strdup("Medium / O(n√n)");
 	else if (bench->options.complex)
 		radix_sort(bench);
 	else if (bench->disorder < 0.2)
 		selection_sort(bench);
 	else if (bench->disorder < 0.5)
-		bench->strategy = ft_strdup("Medium / O(n sqrt(n)) (not implemented)");
+		bench->strategy = ft_strdup("Medium / O(n √n)");
 	else
 		radix_sort(bench);
 }
@@ -37,6 +37,7 @@ int	main(int argc, char **argv)
 	if (!bench.a)
 		error_exit(&bench.a, &bench.b);
 	bench.disorder = compute_disorder(bench.a);
+	get_rank(bench.a);
 	if (!is_sorted(bench.a))
 		select_strategy(&bench);
 	else

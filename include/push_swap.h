@@ -6,7 +6,7 @@
 /*   By: sajabran <sajabran@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 11:13:16 by sajabran          #+#    #+#             */
-/*   Updated: 2026/12/07 22:09:15 by sajabran         ###   ########.fr       */
+/*   Updated: 2026/12/08 14:02:53 by sajabran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -91,6 +91,7 @@ void	selection_sort(t_bench *bench);
 void	chunks_sort(t_bench *bench);
 void	radix_sort(t_bench *bench);
 
+void	get_rank(t_stack *stack);
 int		is_sorted(t_stack *stack);
 void	error_exit(t_stack **a, t_stack **b);
 

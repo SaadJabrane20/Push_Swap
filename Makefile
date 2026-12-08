@@ -29,6 +29,7 @@ SRC = $(PARSER)/check_duplicates.c \
 		$(STACK)/stack_size.c \
 		$(STACK)/stack_utils.c \
 		$(STACK)/swap.c \
+		$(STACK)/get_rank.c \
 		$(UTILS)/is_sorted.c \
 		$(UTILS)/compute_disorder.c \
 		$(UTILS)/error_exit.c \

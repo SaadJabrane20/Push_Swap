@@ -1,6 +1,18 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   push.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sajabran <sajabran@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/08 14:09:12 by sajabran          #+#    #+#             */
+/*   Updated: 2026/12/08 14:09:20 by sajabran         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "../../include/push_swap.h"
 
-static t_stack *pop_top(t_stack **stack)
+static t_stack	*pop_top(t_stack **stack)
 {
 	t_stack	*node;
 	t_stack	*tail;
