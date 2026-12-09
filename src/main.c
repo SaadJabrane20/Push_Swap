@@ -6,7 +6,7 @@
 /*   By: sajabran <sajabran@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 18:45:00 by sajabran          #+#    #+#             */
-/*   Updated: 2026/12/09 12:21:34 by sajabran         ###   ########.fr       */
+/*   Updated: 2026/12/09 14:44:40 by sajabran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,12 @@
 
 static void	select_strategy(t_bench *bench)
 {
-	if (bench->options.simple)
+	if (stack_size(bench->a) == 3)
+	{
+		sort_three(bench);
+		bench->strategy = ft_strdup("Adaptive / O(n^2)");
+	}
+	else if (bench->options.simple)
 		selection_sort(bench);
 	else if (bench->options.medium)
 		chunks_sort(bench);
