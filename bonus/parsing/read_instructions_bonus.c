@@ -6,7 +6,7 @@
 /*   By: sajabran <sajabran@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 15:37:30 by sajabran          #+#    #+#             */
-/*   Updated: 2026/12/08 22:25:36 by sajabran         ###   ########.fr       */
+/*   Updated: 2026/12/09 18:40:39 by sajabran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,8 +42,11 @@ int	read_instructions(t_stack **a, t_stack **b)
 {
 	char	*line;
 
-	while ((line = get_next_line(0)) != NULL)
+	while (1)
 	{
+		line = get_next_line(0);
+		if (line == NULL)
+			break ;
 		if (validate_operation(line) == 0)
 		{
 			execute_instruction(line, a, b);
