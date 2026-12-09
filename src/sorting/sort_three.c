@@ -12,29 +12,42 @@
 
 #include "../../include/push_swap.h"
 
-void sort_three(t_bench *bench)
+static void	sort_three_values(t_bench *bench, int a, int b, int c)
 {
-	int a;
-	int b;
-	int c;
-
-	a = bench->a->value;
-	b = bench->a->next->value;
-	c = bench->a->next->next->value;
-	if (a > b && b < c && a < c) //2 1 3
+	if (a > b && b < c && a < c)
 		sa(&bench->a, bench->count);
-	else if (a > b && b < c && a > c) //3 1 2
+	else if (a > b && b < c && a > c)
 		ra(&bench->a, bench->count);
 	else if (a < b && b > c && a < c)
 	{
 		rra(&bench->a, bench->count);
 		sa(&bench->a, bench->count);
-	} //1 3 2
-	else if (a < b && b > c && a > c) // 2 3 1
+	}
+	else if (a < b && b > c && a > c)
 		rra(&bench->a, bench->count);
-	else if (a > b && b > c) // 3 2 1
+	else if (a > b && b > c)
 	{
 		sa(&bench->a, bench->count);
 		rra(&bench->a, bench->count);
 	}
+}
+
+void	sort_three(t_bench *bench)
+{
+	int	a;
+	int	b;
+	int	c;
+
+	if (stack_size(bench->a) < 2)
+		return ;
+	if (stack_size(bench->a) == 2)
+	{
+		if (bench->a->value > bench->a->next->value)
+			sa(&bench->a, bench->count);
+		return ;
+	}
+	a = bench->a->value;
+	b = bench->a->next->value;
+	c = bench->a->next->next->value;
+	sort_three_values(bench, a, b, c);
 }

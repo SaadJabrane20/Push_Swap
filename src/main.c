@@ -12,36 +12,62 @@
 
 #include "../include/push_swap.h"
 
-static void	select_strategy(t_bench *bench)
+static void	set_adaptive_strategy(t_bench *bench)
 {
-	if (stack_size(bench->a) == 3)
-	{
-		sort_three(bench);
+	if (bench->disorder < 0.2)
 		bench->strategy = ft_strdup("Adaptive / O(n^2)");
-	}
-	else if (bench->options.simple)
+	else if (bench->disorder < 0.5)
+		bench->strategy = ft_strdup("Adaptive / O(n√n)");
+	else
+		bench->strategy = ft_strdup("Adaptive / O(nlog(n))");
+}
+
+static void	sort_small(t_bench *bench, int size)
+{
+	if (size <= 3)
+		sort_three(bench);
+	else
+		sort_five(bench);
+	if (bench->options.simple)
+		bench->strategy = ft_strdup("Simple / O(n^2)");
+	else if (bench->options.medium)
+		bench->strategy = ft_strdup("Medium / O(n√n)");
+	else if (bench->options.complex)
+		bench->strategy = ft_strdup("Complex / O(nlog(n))");
+	else
+		set_adaptive_strategy(bench);
+}
+
+static void	sort_large(t_bench *bench)
+{
+	if (bench->options.simple)
 		selection_sort(bench);
 	else if (bench->options.medium)
 		chunks_sort(bench);
-	else if (bench->options.complex)
+	else if (bench->options.complex || bench->disorder >= 0.5)
 		radix_sort(bench);
 	else if (bench->disorder < 0.2)
-	{
 		selection_sort(bench);
-		free(bench->strategy);
-		bench->strategy = ft_strdup("Adaptive / O(n^2)");
-	}
-	else if (bench->disorder < 0.5)
-	{
+	else
 		chunks_sort(bench);
-		free(bench->strategy);
-		bench->strategy = ft_strdup("Adaptive / O(n√n)");
-	}
+}
+
+static void	select_strategy(t_bench *bench)
+{
+	int	size;
+
+	size = stack_size(bench->a);
+	if (size <= 5)
+		sort_small(bench, size);
 	else
 	{
-		radix_sort(bench);
-		free(bench->strategy);
-		bench->strategy = ft_strdup("Adaptive / O(nlog(n))");
+		sort_large(bench);
+		if (!bench->options.simple && !bench->options.medium
+			&& !bench->options.complex)
+		{
+			free(bench->strategy);
+			set_adaptive_strategy(bench);
+		}
 	}
 }
 
