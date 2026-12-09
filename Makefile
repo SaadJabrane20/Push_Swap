@@ -21,6 +21,7 @@ SRC = $(PARSER)/check_duplicates.c \
 		$(PARSER)/parse_split.c \
 		$(PARSER)/parse_flags.c \
 		$(SORTING)/radix_sort.c \
+		$(SORTING)/chunk_sort.c \
 		$(SORTING)/selection_sort.c \
 		$(STACK)/push.c \
 		$(STACK)/rotate.c \

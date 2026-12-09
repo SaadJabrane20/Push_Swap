@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../include/push_swap.h"
+#include "../bonus.h"
 
 static t_stack	*pop_top(t_stack **stack)
 {
@@ -34,7 +34,7 @@ static t_stack	*pop_top(t_stack **stack)
 	return (node);
 }
 
-void	pa(t_stack **a, t_stack **b, int *counts)
+void	pa(t_stack **a, t_stack **b)
 {
 	t_stack	*node;
 
@@ -42,11 +42,9 @@ void	pa(t_stack **a, t_stack **b, int *counts)
 	if (!node)
 		return ;
 	ft_lstadd_front(a, node);
-	ft_printf(1, "pa\n");
-	counts[PA]++;
 }
 
-void	pb(t_stack **a, t_stack **b, int *counts)
+void	pb(t_stack **a, t_stack **b)
 {
 	t_stack	*node;
 
@@ -54,6 +52,4 @@ void	pb(t_stack **a, t_stack **b, int *counts)
 	if (!node)
 		return ;
 	ft_lstadd_front(b, node);
-	ft_printf(1, "pb\n");
-	counts[PB]++;
 }

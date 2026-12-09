@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../include/push_swap.h"
+#include "../bonus.h"
 
 void	ft_lstclear(t_stack **lst)
 {

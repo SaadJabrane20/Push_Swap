@@ -6,42 +6,55 @@
 /*   By: sajabran <sajabran@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 15:33:17 by sajabran          #+#    #+#             */
-/*   Updated: 2026/12/08 22:38:23 by sajabran         ###   ########.fr       */
+/*   Updated: 2026/12/09 00:00:00 by sajabran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "bonus.h"
 
-int main(int argc, char **argv)
+static void	free_stacks(t_stack **a, t_stack **b)
+{
+	ft_lstclear(a);
+	ft_lstclear(b);
+}
+
+static int	print_error(t_stack **a, t_stack **b)
+{
+	ft_printf(2, "Error\n");
+	free_stacks(a, b);
+	return (1);
+}
+
+static int	print_result(t_stack **a, t_stack **b)
+{
+	int	status;
+
+	if (*b || !is_sorted(*a))
+	{
+		ft_printf(1, "KO\n");
+		status = 1;
+	}
+	else
+	{
+		ft_printf(1, "OK\n");
+		status = 0;
+	}
+	free_stacks(a, b);
+	return (status);
+}
+
+int	main(int argc, char **argv)
 {
 	t_stack	*a;
 	t_stack	*b;
-	int		n;
-	int		i;
+	int		status;
 
 	b = NULL;
 	a = parse_args(argc, argv);
 	if (!a)
-	{
-		ft_printf(2, "Error\n");
-		return (-1);
-	}
-	n = read_instructions(&a, &b);
-	if (n == 1 && b == NULL)
-	{
-		i = is_sorted(a);
-		if (i == 1)
-		{
-			ft_printf(1, "OK\n");
-			ft_lstclear(&a);
-			ft_lstclear(&b);
-			return (0);
-		}
-		else
-		{
-			ft_printf(1, "KO\n");
-			ft_lstclear(&a);
-			return (-1);
-		}
-	}
+		return (print_error(&a, &b));
+	status = read_instructions(&a, &b);
+	if (status == 0)
+		return (print_error(&a, &b));
+	return (print_result(&a, &b));
 }

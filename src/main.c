@@ -17,15 +17,27 @@ static void	select_strategy(t_bench *bench)
 	if (bench->options.simple)
 		selection_sort(bench);
 	else if (bench->options.medium)
-		bench->strategy = ft_strdup("Medium / O(n√n)");
+		chunks_sort(bench);
 	else if (bench->options.complex)
 		radix_sort(bench);
 	else if (bench->disorder < 0.2)
+	{
 		selection_sort(bench);
+		free(bench->strategy);
+		bench->strategy = ft_strdup("Adaptive / O(n^2)");
+	}
 	else if (bench->disorder < 0.5)
-		bench->strategy = ft_strdup("Medium / O(n √n)");
+	{
+		chunks_sort(bench);
+		free(bench->strategy);
+		bench->strategy = ft_strdup("Adaptive / O(n√n)");
+	}
 	else
+	{
 		radix_sort(bench);
+		free(bench->strategy);
+		bench->strategy = ft_strdup("Adaptive / O(nlog(n))");
+	}
 }
 
 int	main(int argc, char **argv)

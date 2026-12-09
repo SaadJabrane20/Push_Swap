@@ -14,34 +14,35 @@
 
 static void	execute_instruction(char *line, t_stack **a, t_stack **b)
 {
-	if (ft_strcmp(line, "SA") == 0)
+	if (ft_strcmp(line, "sa\n") == 0)
 		sa(a);
-	else if (ft_strcmp(line, "SB") == 0)
-		sb(a);
-	else if (ft_strcmp(line, "SS") == 0)
+	else if (ft_strcmp(line, "sb\n") == 0)
+		sb(b);
+	else if (ft_strcmp(line, "ss\n") == 0)
 		ss(a, b);
-	else if (ft_strcmp(line, "PA") == 0)
+	else if (ft_strcmp(line, "pa\n") == 0)
 		pa(a, b);
-	else if (ft_strcmp(line, "PB") == 0)
+	else if (ft_strcmp(line, "pb\n") == 0)
 		pb(a, b);
-	else if (ft_strcmp(line, "RA ") == 0)
+	else if (ft_strcmp(line, "ra\n") == 0)
 		ra(a);
-	else if (ft_strcmp(line, "RB") == 0)
-		rb(a);
-	else if (ft_strcmp(line, "RR") == 0)
-		ss(a, b);
-	else if (ft_strcmp(line, "RRA") == 0)
+	else if (ft_strcmp(line, "rb\n") == 0)
+		rb(b);
+	else if (ft_strcmp(line, "rr\n") == 0)
+		rr(a, b);
+	else if (ft_strcmp(line, "rra\n") == 0)
 		rra(a);
-	else if (ft_strcmp(line, "RRB") == 0)
+	else if (ft_strcmp(line, "rrb\n") == 0)
 		rrb(b);
-	else if (ft_strcmp(line, "RRR") == 0)
+	else if (ft_strcmp(line, "rrr\n") == 0)
 		rrr(a, b);
 }
 
 int	read_instructions(t_stack **a, t_stack **b)
 {
-	char *line;
-	while((line = get_next_line(0)) != NULL)
+	char	*line;
+
+	while ((line = get_next_line(0)) != NULL)
 	{
 		if (validate_operation(line) == 0)
 		{
