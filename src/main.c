@@ -3,94 +3,47 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sajabran <sajabran@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: amhacham <amhacham@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 18:45:00 by sajabran          #+#    #+#             */
-/*   Updated: 2026/12/09 14:44:40 by sajabran         ###   ########.fr       */
+/*   Updated: 2026/12/09 21:50:43 by amhacham         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/push_swap.h"
 
-static void	set_adaptive_strategy(t_bench *bench)
+static void	fill_a(t_bench *bench)
 {
-	if (bench->disorder < 0.2)
-		bench->strategy = ft_strdup("Adaptive / O(n^2)");
-	else if (bench->disorder < 0.5)
-		bench->strategy = ft_strdup("Adaptive / O(n√n)");
-	else
-		bench->strategy = ft_strdup("Adaptive / O(nlog(n))");
+	while (bench->b)
+		pa(&bench->a, &bench->b, bench->count);
+	bench->strategy = ft_strdup("Simple O(n^2)");
 }
 
-static void	sort_small(t_bench *bench, int size)
-{
-	if (size <= 3)
-		sort_three(bench);
-	else
-		sort_five(bench);
-	if (bench->options.simple)
-		bench->strategy = ft_strdup("Simple / O(n^2)");
-	else if (bench->options.medium)
-		bench->strategy = ft_strdup("Medium / O(n√n)");
-	else if (bench->options.complex)
-		bench->strategy = ft_strdup("Complex / O(nlog(n))");
-	else
-		set_adaptive_strategy(bench);
-}
-
-static void	sort_large(t_bench *bench)
-{
-	if (bench->options.simple)
-		selection_sort(bench);
-	else if (bench->options.medium)
-		chunks_sort(bench);
-	else if (bench->options.complex || bench->disorder >= 0.5)
-		radix_sort(bench);
-	else if (bench->disorder < 0.2)
-		selection_sort(bench);
-	else
-		chunks_sort(bench);
-}
-
-static void	select_strategy(t_bench *bench)
+void	selection_sort(t_bench *bench)
 {
 	int	size;
+	int	pos;
+	t_stack	*tmp;
+	int	min;
 
-	size = stack_size(bench->a);
-	if (size <= 5)
-		sort_small(bench, size);
-	else
+	if (!bench->a)
+		return ;
+	size = stack_size(bench->a) + 1;
+	min = 0;
+	while (--size)
 	{
-		sort_large(bench);
-		if (!bench->options.simple && !bench->options.medium
-			&& !bench->options.complex)
-		{
-			free(bench->strategy);
-			set_adaptive_strategy(bench);
-		}
+		tmp = bench->a;
+		pos = 0;
+		while (tmp->index != min && ++pos)
+			tmp = tmp->next;
+		if (pos <= size / 2)
+			while (pos--)
+				ra(&bench->a, bench->count);
+		else
+			while (pos++ < size)
+				rra(&bench->a, bench->count);
+		pb(&bench->a, &bench->b, bench->count);
+		min++;
 	}
-}
-
-int	main(int argc, char **argv)
-{
-	t_bench	bench;
-
-	bench = (t_bench){0};
-	bench.a = parse_args(argc, argv, &bench.options);
-	if (!bench.a)
-		error_exit(&bench.a, &bench.b);
-	bench.disorder = compute_disorder(bench.a);
-	get_rank(bench.a);
-	if (!is_sorted(bench.a))
-		select_strategy(&bench);
-	else
-		bench.strategy = ft_strdup("Already sorted");
-	if (!bench.strategy)
-		error_exit(&bench.a, &bench.b);
-	if (bench.options.bench == 1)
-		print_bench(&bench);
-	free(bench.strategy);
-	ft_lstclear(&bench.a);
-	ft_lstclear(&bench.b);
-	return (0);
+	fill_a(bench);
 }
