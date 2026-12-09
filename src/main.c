@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: amhacham <amhacham@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: sajabran <sajabran@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 18:45:00 by sajabran          #+#    #+#             */
-/*   Updated: 2026/12/08 22:49:18 by amhacham         ###   ########.fr       */
+/*   Updated: 2026/12/09 12:21:34 by sajabran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,11 +21,23 @@ static void	select_strategy(t_bench *bench)
 	else if (bench->options.complex)
 		radix_sort(bench);
 	else if (bench->disorder < 0.2)
+	{
 		selection_sort(bench);
+		free(bench->strategy);
+		bench->strategy = ft_strdup("Adaptive / O(n^2)");
+	}
 	else if (bench->disorder < 0.5)
+	{
 		chunks_sort(bench);
+		free(bench->strategy);
+		bench->strategy = ft_strdup("Adaptive / O(n√n)");
+	}
 	else
+	{
 		radix_sort(bench);
+		free(bench->strategy);
+		bench->strategy = ft_strdup("Adaptive / O(nlog(n))");
+	}
 }
 
 int	main(int argc, char **argv)
@@ -48,6 +60,6 @@ int	main(int argc, char **argv)
 		print_bench(&bench);
 	free(bench.strategy);
 	ft_lstclear(&bench.a);
-	ft_lstclear(&bench.b); /// this is just for fun 
+	ft_lstclear(&bench.b);
 	return (0);
 }

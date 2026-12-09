@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../include/push_swap.h"
+#include "../bonus.h"
 
 static int	rotate_down(t_stack **s)
 {
@@ -25,23 +25,19 @@ static int	rotate_down(t_stack **s)
 	return (1);
 }
 
-void	rra(t_stack **a, int *counts)
+void	rra(t_stack **a)
 {
 	if (!rotate_down(a))
 		return ;
-	ft_printf(1, "rra\n");
-	counts[RRA]++;
 }
 
-void	rrb(t_stack **b, int *counts)
+void	rrb(t_stack **b)
 {
 	if (!rotate_down(b))
 		return ;
-	ft_printf(1, "rrb\n");
-	counts[RRB]++;
 }
 
-void	rrr(t_stack **a, t_stack **b, int *counts)
+void	rrr(t_stack **a, t_stack **b)
 {
 	int	rotated_a;
 	int	rotated_b;
@@ -50,6 +46,4 @@ void	rrr(t_stack **a, t_stack **b, int *counts)
 	rotated_b = rotate_down(b);
 	if (!rotated_a && !rotated_b)
 		return ;
-	ft_printf(1, "rrr\n");
-	counts[RRR]++;
 }

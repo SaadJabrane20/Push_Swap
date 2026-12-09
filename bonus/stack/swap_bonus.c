@@ -10,9 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../include/push_swap.h"
-
-#include "../../include/push_swap.h"
+#include "../bonus.h"
 
 static int	swap_top(t_stack **s)
 {
@@ -39,23 +37,19 @@ static int	swap_top(t_stack **s)
 	return (1);
 }
 
-void	sa(t_stack **a, int *counts)
+void	sa(t_stack **a)
 {
 	if (!swap_top(a))
 		return ;
-	ft_printf(1, "sa\n");
-	counts[SA]++;
 }
 
-void	sb(t_stack **b, int *counts)
+void	sb(t_stack **b)
 {
 	if (!swap_top(b))
 		return ;
-	ft_printf(1, "sb\n");
-	counts[SB]++;
 }
 
-void	ss(t_stack **a, t_stack **b, int *counts)
+void	ss(t_stack **a, t_stack **b)
 {
 	int	swapped_a;
 	int	swapped_b;
@@ -64,6 +58,4 @@ void	ss(t_stack **a, t_stack **b, int *counts)
 	swapped_b = swap_top(b);
 	if (!swapped_a && !swapped_b)
 		return ;
-	ft_printf(1, "ss\n");
-	counts[SS]++;
 }
