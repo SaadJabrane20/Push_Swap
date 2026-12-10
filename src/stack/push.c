@@ -6,7 +6,7 @@
 /*   By: sajabran <sajabran@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 14:09:12 by sajabran          #+#    #+#             */
-/*   Updated: 2026/12/08 14:09:20 by sajabran         ###   ########.fr       */
+/*   Updated: 2026/12/10 16:37:17 by sajabran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,26 +34,26 @@ static t_stack	*pop_top(t_stack **stack)
 	return (node);
 }
 
-void	pa(t_stack **a, t_stack **b, int *counts)
+void	pa(t_bench *bench)
 {
 	t_stack	*node;
 
-	node = pop_top(b);
+	node = pop_top(&bench->b);
 	if (!node)
 		return ;
-	ft_lstadd_front(a, node);
+	ft_lstadd_front(&bench->a, node);
 	ft_printf(1, "pa\n");
-	counts[PA]++;
+	bench->count[PA]++;
 }
 
-void	pb(t_stack **a, t_stack **b, int *counts)
+void	pb(t_bench *bench)
 {
 	t_stack	*node;
 
-	node = pop_top(a);
+	node = pop_top(&bench->a);
 	if (!node)
 		return ;
-	ft_lstadd_front(b, node);
+	ft_lstadd_front(&bench->b, node);
 	ft_printf(1, "pb\n");
-	counts[PB]++;
+	bench->count[PB]++;
 }

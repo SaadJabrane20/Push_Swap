@@ -6,7 +6,7 @@
 /*   By: sajabran <sajabran@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 22:18:44 by sajabran          #+#    #+#             */
-/*   Updated: 2026/12/07 22:19:25 by sajabran         ###   ########.fr       */
+/*   Updated: 2026/12/10 16:39:21 by sajabran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,31 +25,31 @@ static int	rotate_down(t_stack **s)
 	return (1);
 }
 
-void	rra(t_stack **a, int *counts)
+void	rra(t_bench *bench)
 {
-	if (!rotate_down(a))
+	if (!rotate_down(&bench->a))
 		return ;
 	ft_printf(1, "rra\n");
-	counts[RRA]++;
+	bench->count[RRA]++;
 }
 
-void	rrb(t_stack **b, int *counts)
+void	rrb(t_bench *bench)
 {
-	if (!rotate_down(b))
+	if (!rotate_down(&bench->b))
 		return ;
 	ft_printf(1, "rrb\n");
-	counts[RRB]++;
+	bench->count[RRB]++;
 }
 
-void	rrr(t_stack **a, t_stack **b, int *counts)
+void	rrr(t_bench *bench)
 {
 	int	rotated_a;
 	int	rotated_b;
 
-	rotated_a = rotate_down(a);
-	rotated_b = rotate_down(b);
+	rotated_a = rotate_down(&bench->a);
+	rotated_b = rotate_down(&bench->b);
 	if (!rotated_a && !rotated_b)
 		return ;
 	ft_printf(1, "rrr\n");
-	counts[RRR]++;
+	bench->count[RRR]++;
 }

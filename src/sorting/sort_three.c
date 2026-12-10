@@ -6,7 +6,7 @@
 /*   By: sajabran <sajabran@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 14:22:57 by sajabran          #+#    #+#             */
-/*   Updated: 2026/12/09 14:49:48 by sajabran         ###   ########.fr       */
+/*   Updated: 2026/12/10 16:48:47 by sajabran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,20 +15,20 @@
 static void	sort_three_values(t_bench *bench, int a, int b, int c)
 {
 	if (a > b && b < c && a < c)
-		sa(&bench->a, bench->count);
+		sa(bench);
 	else if (a > b && b < c && a > c)
-		ra(&bench->a, bench->count);
+		ra(bench);
 	else if (a < b && b > c && a < c)
 	{
-		rra(&bench->a, bench->count);
-		sa(&bench->a, bench->count);
+		rra(bench);
+		sa(bench);
 	}
 	else if (a < b && b > c && a > c)
-		rra(&bench->a, bench->count);
+		rra(bench);
 	else if (a > b && b > c)
 	{
-		sa(&bench->a, bench->count);
-		rra(&bench->a, bench->count);
+		sa(bench);
+		rra(bench);
 	}
 }
 
@@ -43,7 +43,7 @@ void	sort_three(t_bench *bench)
 	if (stack_size(bench->a) == 2)
 	{
 		if (bench->a->value > bench->a->next->value)
-			sa(&bench->a, bench->count);
+			sa(bench);
 		return ;
 	}
 	a = bench->a->value;

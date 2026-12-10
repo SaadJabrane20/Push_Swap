@@ -6,7 +6,7 @@
 /*   By: sajabran <sajabran@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 14:00:10 by sajabran          #+#    #+#             */
-/*   Updated: 2026/12/09 18:32:01 by sajabran         ###   ########.fr       */
+/*   Updated: 2026/12/10 16:46:13 by sajabran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,9 +26,9 @@ static void	push_chunks(t_bench *bench, int n, int chunk)
 		while (i-- > 0)
 		{
 			if (bench->a->index >= lo && bench->a->index < hi)
-				pb(&bench->a, &bench->b, bench->count);
+				pb(bench);
 			else
-				ra(&bench->a, bench->count);
+				ra(bench);
 		}
 		lo = hi;
 	}
@@ -47,18 +47,15 @@ static void	pull_back(t_bench *bench, int n)
 		size = rank + 1;
 		cur = bench->b;
 		pos = 0;
-		while (cur->index != rank)
-		{
+		while (cur->index != rank && ++pos)
 			cur = cur->next;
-			pos++;
-		}
 		if (pos <= size - pos)
 			while (pos-- > 0)
-				rb(&bench->b, bench->count);
+				rb(bench);
 		else
 			while (pos++ < size)
-				rrb(&bench->b, bench->count);
-		pa(&bench->a, &bench->b, bench->count);
+				rrb(bench);
+		pa(bench);
 		rank--;
 	}
 }

@@ -6,7 +6,7 @@
 /*   By: sajabran <sajabran@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 21:09:32 by sajabran          #+#    #+#             */
-/*   Updated: 2026/12/10 12:24:20 by sajabran         ###   ########.fr       */
+/*   Updated: 2026/12/10 16:47:24 by sajabran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 static void	fill_a(t_bench *bench)
 {
 	while (bench->b)
-		pa(&bench->a, &bench->b, bench->count);
+		pa(bench);
 	bench->strategy = ft_strdup("Simple O(n²)");
 }
 
@@ -38,11 +38,11 @@ void	selection_sort(t_bench *bench)
 			tmp = tmp->next;
 		if (pos <= size / 2)
 			while (pos--)
-				ra(&bench->a, bench->count);
+				ra(bench);
 		else
 			while (pos++ < size)
-				rra(&bench->a, bench->count);
-		pb(&bench->a, &bench->b, bench->count);
+				rra(bench);
+		pb(bench);
 		min++;
 	}
 	fill_a(bench);

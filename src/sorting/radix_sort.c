@@ -6,7 +6,7 @@
 /*   By: sajabran <sajabran@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 06:17:16 by amhacham          #+#    #+#             */
-/*   Updated: 2026/12/08 14:05:52 by sajabran         ###   ########.fr       */
+/*   Updated: 2026/12/10 16:46:46 by sajabran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,13 +28,13 @@ void	radix_sort(t_bench *bench)
 		while (i < size)
 		{
 			if (((bench->a->index >> bit) & 1) == 0)
-				pb(&bench->a, &bench->b, bench->count);
+				pb(bench);
 			else
-				ra(&bench->a, bench->count);
+				ra(bench);
 			i++;
 		}
 		while (bench->b)
-			pa(&bench->a, &bench->b, bench->count);
+			pa(bench);
 		bit++;
 	}
 	bench->strategy = ft_strdup("Complex / O(nlog(n))");

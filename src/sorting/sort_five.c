@@ -6,7 +6,7 @@
 /*   By: sajabran <sajabran@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 15:30:00 by sajabran          #+#    #+#             */
-/*   Updated: 2026/12/09 15:30:00 by sajabran         ###   ########.fr       */
+/*   Updated: 2026/12/10 16:48:05 by sajabran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,15 +50,15 @@ static void	push_min(t_bench *bench)
 	{
 		i = 0;
 		while (i++ < position)
-			ra(&bench->a, bench->count);
+			ra(bench);
 	}
 	else
 	{
 		i = size - position;
 		while (i-- > 0)
-			rra(&bench->a, bench->count);
+			rra(bench);
 	}
-	pb(&bench->a, &bench->b, bench->count);
+	pb(bench);
 }
 
 void	sort_five(t_bench *bench)
@@ -67,5 +67,5 @@ void	sort_five(t_bench *bench)
 		push_min(bench);
 	sort_three(bench);
 	while (bench->b)
-		pa(&bench->a, &bench->b, bench->count);
+		pa(bench);
 }

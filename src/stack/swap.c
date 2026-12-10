@@ -6,11 +6,9 @@
 /*   By: sajabran <sajabran@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 14:35:51 by sajabran          #+#    #+#             */
-/*   Updated: 2026/12/07 14:29:49 by sajabran         ###   ########.fr       */
+/*   Updated: 2026/12/10 16:42:33 by sajabran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
-#include "../../include/push_swap.h"
 
 #include "../../include/push_swap.h"
 
@@ -39,31 +37,31 @@ static int	swap_top(t_stack **s)
 	return (1);
 }
 
-void	sa(t_stack **a, int *counts)
+void	sa(t_bench *bench)
 {
-	if (!swap_top(a))
+	if (!swap_top(&bench->a))
 		return ;
 	ft_printf(1, "sa\n");
-	counts[SA]++;
+	bench->count[SA]++;
 }
 
-void	sb(t_stack **b, int *counts)
+void	sb(t_bench *bench)
 {
-	if (!swap_top(b))
+	if (!swap_top(&bench->b))
 		return ;
 	ft_printf(1, "sb\n");
-	counts[SB]++;
+	bench->count[SB]++;
 }
 
-void	ss(t_stack **a, t_stack **b, int *counts)
+void	ss(t_bench *bench)
 {
 	int	swapped_a;
 	int	swapped_b;
 
-	swapped_a = swap_top(a);
-	swapped_b = swap_top(b);
+	swapped_a = swap_top(&bench->a);
+	swapped_b = swap_top(&bench->b);
 	if (!swapped_a && !swapped_b)
 		return ;
 	ft_printf(1, "ss\n");
-	counts[SS]++;
+	bench->count[SS]++;
 }

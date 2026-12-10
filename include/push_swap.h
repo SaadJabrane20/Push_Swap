@@ -6,7 +6,7 @@
 /*   By: sajabran <sajabran@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 11:13:16 by sajabran          #+#    #+#             */
-/*   Updated: 2026/12/08 14:02:53 by sajabran         ###   ########.fr       */
+/*   Updated: 2026/12/10 16:44:45 by sajabran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,17 +73,17 @@ void	ft_lstadd_front(t_stack **lst, t_stack *new);
 int		stack_size(t_stack *stack);
 void	ft_lstclear(t_stack **lst);
 
-void	sa(t_stack **a, int *counts);
-void	sb(t_stack **b, int *counts);
-void	ss(t_stack **a, t_stack **b, int *counts);
-void	pa(t_stack **a, t_stack **b, int *counts);
-void	pb(t_stack **a, t_stack **b, int *counts);
-void	ra(t_stack **a, int *counts);
-void	rb(t_stack **b, int *counts);
-void	rr(t_stack **a, t_stack **b, int *counts);
-void	rra(t_stack **a, int *counts);
-void	rrb(t_stack **b, int *counts);
-void	rrr(t_stack **a, t_stack **b, int *counts);
+void	sa(t_bench *bench);
+void	sb(t_bench *bench);
+void	ss(t_bench *bench);
+void	pa(t_bench *bench);
+void	pb(t_bench *bench);
+void	ra(t_bench *bench);
+void	rb(t_bench *bench);
+void	rr(t_bench *bench);
+void	rra(t_bench *bench);
+void	rrb(t_bench *bench);
+void	rrr(t_bench *bench);
 
 void	sort_three(t_bench *bench);
 void	sort_five(t_bench *bench);
