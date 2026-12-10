@@ -6,7 +6,7 @@
 /*   By: sajabran <sajabran@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 21:09:32 by sajabran          #+#    #+#             */
-/*   Updated: 2026/12/09 21:56:56 by sajabran         ###   ########.fr       */
+/*   Updated: 2026/12/10 12:22:51 by sajabran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,10 +21,10 @@ static void	fill_a(t_bench *bench)
 
 void	selection_sort(t_bench *bench)
 {
-	int	size;
-	int	pos;
+	int		size;
+	int		pos;
 	t_stack	*tmp;
-	int	min;
+	int		min;
 
 	if (!bench->a)
 		return ;
