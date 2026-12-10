@@ -16,7 +16,7 @@ static void	fill_a(t_bench *bench)
 {
 	while (bench->b)
 		pa(bench);
-	bench->strategy = ft_strdup("Simple O(n²)");
+	bench->strategy = ft_strdup("Simple / O(n²)");
 }
 
 void	selection_sort(t_bench *bench)

@@ -15,7 +15,7 @@
 static void	set_adaptive_strategy(t_bench *bench)
 {
 	if (bench->disorder < 0.2)
-		bench->strategy = ft_strdup("Adaptive / O(n^2)");
+		bench->strategy = ft_strdup("Adaptive / O(n²)");
 	else if (bench->disorder < 0.5)
 		bench->strategy = ft_strdup("Adaptive / O(n√n)");
 	else
@@ -29,7 +29,7 @@ static void	sort_small(t_bench *bench, int size)
 	else
 		sort_five(bench);
 	if (bench->options.simple)
-		bench->strategy = ft_strdup("Simple / O(n^2)");
+		bench->strategy = ft_strdup("Simple / O(n²)");
 	else if (bench->options.medium)
 		bench->strategy = ft_strdup("Medium / O(n√n)");
 	else if (bench->options.complex)
