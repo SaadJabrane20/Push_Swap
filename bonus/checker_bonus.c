@@ -49,6 +49,8 @@ int	main(int argc, char **argv)
 	t_stack	*b;
 	int		status;
 
+	if (argc == 1)
+		return (0);
 	b = NULL;
 	a = parse_args(argc, argv);
 	if (!a)

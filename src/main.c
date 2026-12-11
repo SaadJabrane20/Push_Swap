@@ -75,6 +75,8 @@ int	main(int argc, char **argv)
 {
 	t_bench	bench;
 
+	if (argc == 1)
+		return (0);
 	bench = (t_bench){0};
 	bench.a = parse_args(argc, argv, &bench.options);
 	if (!bench.a)

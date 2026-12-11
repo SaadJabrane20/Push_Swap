@@ -83,14 +83,16 @@ $(PRINTF_LIB):
 $(NAME): $(PRINTF_LIB) $(OBJS)
 	$(CC) $(CFLAGS) $(OBJS) $(PRINTF_LIB) -o $(NAME)
 
-bonus: $(PRINTF_LIB) $(BONUS_OBJS)
+bonus: $(BONUS_NAME)
+
+$(BONUS_NAME): $(PRINTF_LIB) $(BONUS_OBJS)
 	$(CC) $(CFLAGS) $(BONUS_OBJS) $(PRINTF_LIB) -o $(BONUS_NAME)
 
 $(OBJ_DIR)/src/%.o: src/%.c
 	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
 
-$(OBJ_DIR)/bonus/%.o: bonus/%.c
+$(OBJ_DIR)/bonus/%.o: bonus/%.c bonus/bonus.h
 	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
 
