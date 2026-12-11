@@ -6,7 +6,7 @@
 /*   By: sajabran <sajabran@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 15:33:17 by sajabran          #+#    #+#             */
-/*   Updated: 2026/12/09 00:00:00 by sajabran         ###   ########.fr       */
+/*   Updated: 2026/12/11 20:42:48 by sajabran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,20 +27,12 @@ static int	print_error(t_stack **a, t_stack **b)
 
 static int	print_result(t_stack **a, t_stack **b)
 {
-	int	status;
-
 	if (*b || !is_sorted(*a))
-	{
 		ft_printf(1, "KO\n");
-		status = 1;
-	}
 	else
-	{
 		ft_printf(1, "OK\n");
-		status = 0;
-	}
 	free_stacks(a, b);
-	return (status);
+	return (0);
 }
 
 int	main(int argc, char **argv)
