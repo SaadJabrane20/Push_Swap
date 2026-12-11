@@ -164,12 +164,14 @@ This makes it possible to compare the practical efficiency of different algorith
 ### Contributions
 #### Sajabran :
 - Designed the overall project structure and file organization.
-- Implemented argument parsing and input validation.
+- Implemented argument parsing and input validation (parse_numbers, parse_args, parse_flags).
 - Developed the bonus part, including the checker.
 - Implemented the simple sorting strategy (selection sort).
+- Implemented the stack operations (ra, rb, rr, rra, rrb, rrr).
 
 #### Amhacham :
-- Implemented the stack operations (sa, sb, ss, pa, pb, ra, rb, rr, rra, rrb, rrr).
+- Implemented the stack operations (sa, sb, ss, pa, pb).
+- Implemented argument parsing and input validation (parse_split, check_duplicates).
 - Developed the medium sorting strategy (chunk sort).
 - Developed the complex sorting strategy (radix sort).
 
