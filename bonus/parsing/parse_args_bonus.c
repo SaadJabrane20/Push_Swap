@@ -30,7 +30,10 @@ static t_stack	*build_stack(char **strs)
 
 	values = parse_numbers(strs, &size);
 	if (!values || !check_duplicates(values, size))
-		return (free(values), NULL);
+	{
+		free(values);
+		return (NULL);
+	}
 	stack = stack_init(values, size);
 	free(values);
 	return (stack);

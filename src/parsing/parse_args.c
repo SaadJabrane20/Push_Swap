@@ -34,7 +34,10 @@ static t_stack	*build_stack(char **strs, t_options *options)
 	values = parse_numbers(numbers, &size);
 	free(numbers);
 	if (!values || !check_duplicates(values, size))
-		return (free(values), NULL);
+	{
+		free(values);
+		return (NULL);
+	}
 	stack = stack_init(values, size);
 	free(values);
 	return (stack);

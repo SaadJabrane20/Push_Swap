@@ -90,6 +90,7 @@ void	sort_five(t_bench *bench);
 void	selection_sort(t_bench *bench);
 void	chunks_sort(t_bench *bench);
 void	radix_sort(t_bench *bench);
+void	radix_optimized(t_bench *bench);
 
 void	get_rank(t_stack *stack);
 int		is_sorted(t_stack *stack);

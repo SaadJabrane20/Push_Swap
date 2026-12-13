@@ -44,7 +44,11 @@ static char	**join_split(char **strs, char **buffer)
 	b = count_elements(buffer);
 	joined = malloc(sizeof(char *) * (a + b + 1));
 	if (!joined)
-		return (free_split(strs), free_split(buffer), NULL);
+	{
+		free_split(strs);
+		free_split(buffer);
+		return (NULL);
+	}
 	i = -1;
 	while (++i < a)
 		joined[i] = strs[i];
@@ -69,9 +73,10 @@ char	**parse_split(int argc, char **argv)
 	{
 		buffer = ft_split(argv[i], ' ');
 		if (buffer == NULL || buffer[0] == NULL)
-			return (free_split(buffer), NULL);
-		if (!buffer)
-			return (free_split(strs), NULL);
+		{
+			free_split(buffer);
+			return (NULL);
+		}
 		strs = join_split(strs, buffer);
 		if (!strs)
 			return (NULL);

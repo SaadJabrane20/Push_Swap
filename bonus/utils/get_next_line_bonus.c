@@ -40,7 +40,10 @@ static int	ft_read_line(int fd, char **stash)
 	{
 		*stash = ft_calloc(1, 1);
 		if (!*stash)
-			return (free(buffer), -1);
+		{
+			free(buffer);
+			return (-1);
+		}
 	}
 	bytes = read(fd, buffer, BUFFER_SIZE);
 	if (bytes > 0)
@@ -50,8 +53,6 @@ static int	ft_read_line(int fd, char **stash)
 		if (*stash == NULL)
 			bytes = -1;
 	}
-	else if (bytes < 0)
-		*stash = (free(*stash), NULL);
 	free(buffer);
 	return (bytes);
 }
@@ -95,7 +96,10 @@ static char	*ft_update_stash(char *stash)
 	if (stash[i] == '\n')
 		i++;
 	if (stash[i] == '\0')
-		return (free(stash), NULL);
+	{
+		free(stash);
+		return (NULL);
+	}
 	while (stash[i])
 		stash[j++] = stash[i++];
 	stash[j] = '\0';

@@ -81,7 +81,10 @@ int	*parse_numbers(char **args, int *size)
 	while (i < count)
 	{
 		if (!parse_int(args[i], &tab[i]))
-			return (free(tab), NULL);
+		{
+			free(tab);
+			return (NULL);
+		}
 		i++;
 	}
 	*size = count;

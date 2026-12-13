@@ -12,18 +12,24 @@
 
 #include "../../include/push_swap.h"
 
+static int	increment_option(int *option)
+{
+	(*option)++;
+	return (1);
+}
+
 static int	set_option(const char *arg, t_options *options)
 {
 	if (ft_strcmp(arg, "--bench") == 0)
-		return (options->bench++, 1);
+		return (increment_option(&options->bench));
 	if (ft_strcmp(arg, "--adaptive") == 0)
-		return (options->adaptive++, 1);
+		return (increment_option(&options->adaptive));
 	if (ft_strcmp(arg, "--simple") == 0)
-		return (options->simple++, 1);
+		return (increment_option(&options->simple));
 	if (ft_strcmp(arg, "--medium") == 0)
-		return (options->medium++, 1);
+		return (increment_option(&options->medium));
 	if (ft_strcmp(arg, "--complex") == 0)
-		return (options->complex++, 1);
+		return (increment_option(&options->complex));
 	return (0);
 }
 
@@ -76,6 +82,10 @@ int	parse_flags(char **args, t_options *options, char ***numbers)
 	}
 	(*numbers)[j] = NULL;
 	if (!valid_options(options))
-		return (free(*numbers), *numbers = NULL, 0);
+	{
+		free(*numbers);
+		*numbers = NULL;
+		return (0);
+	}
 	return (1);
 }
