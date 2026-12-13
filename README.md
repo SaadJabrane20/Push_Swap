@@ -1,4 +1,4 @@
-*This actvity has been created as part of the 42 curriculum by sajabran, amhacham.*
+*This activity has been created as part of the 42 curriculum by sajabran, amhacham.*
 
 # <p align=center> Push_Swap </p>
 
